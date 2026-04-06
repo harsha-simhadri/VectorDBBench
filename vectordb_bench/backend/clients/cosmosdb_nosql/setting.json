@@ -1,0 +1,61 @@
+{
+  "CosmosDb": {
+    // ── Authentication ──────────────────────────────────────────────
+    // If AccountKey is set, uses key-based auth. Otherwise uses DefaultAzureCredential (az login).
+    "AccountEndpoint": "https://<your-account>.documents.azure.com:443/",
+    "AccountKey": "",
+    "SubscriptionId": "",
+
+    // ── Database / Container ────────────────────────────────────────
+    "DatabaseName": "vectorbench",
+    //"ContainerName": "cohere1m",
+    "ContainerName": "cohere1m-1p-6K-10K",
+    "PartitionKeyPath": "/partitionKey",
+
+
+    // ── Throughput ──────────────────────────────────────────────────
+    // Max RU/s for a single physical partition is 10 000.
+    // Using manual throughput to stay on one physical partition.
+    "MaxRUPerSecond": 10000,
+
+    // ── Read replicas ───────────────────────────────────────────────
+    // Add preferred read regions to fan-out reads across replicas.
+    // Leave empty for single-region; add regions to scale reads.
+    "PreferredReadRegions": [],
+
+    // ── Vector index configuration ──────────────────────────────────
+    // "flat", "quantizedFlat", or "diskANN"
+    "VectorIndexType": "diskANN",
+    "Dimensions": 768,
+    // Number of bytes for product-quantization (applies to quantizedFlat / diskANN)
+    "QuantizationByteSize": 192,
+    // "cosine", "dotProduct", or "euclidean"
+    "DistanceFunction": "cosine"
+  },
+
+  "Dataset": {
+    // VectorDBBench Cohere-1M Wikipedia dataset (public S3 bucket)
+    "S3BucketName": "assets.zilliz.com",
+    "S3Prefix": "benchmark/cohere_medium_1m",
+    "S3Region": "us-west-2",
+    "TrainFile": "train.parquet",
+    "TestFile": "test.parquet",
+    "NeighborsFile": "neighbors.parquet",
+    "LocalCacheDir": "./dataset_cache"
+  },
+
+  "Benchmark": {
+    // Concurrency levels to sweep for max-QPS search
+    "ConcurrencyLevels": [32 ],
+    // Duration (seconds) per concurrency level
+    "DurationPerLevelSeconds": 30,
+    // Top-K neighbors to retrieve per query
+    "TopK": 10,
+    // Batch size for bulk ingestion
+    "IngestionBatchSize": 100,
+    // Max degree of parallelism for ingestion
+    "IngestionConcurrency": 4,
+    // DiskANN search list multipliers to sweep (default=5, lower=faster+less recall)
+    "SearchListMultipliers": [5]
+  }
+}
