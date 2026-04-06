@@ -3,7 +3,7 @@ using CosmosDBBenchRunner;
 // Pre-warm the thread pool for high concurrency
 ThreadPool.SetMinThreads(512, 512);
 
-// ── Load settings ──────────────────────────────────────────────────────
+// ΓöÇΓöÇ Load settings ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 var settingsPath = args.Length > 0 ? args[0]
     : Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "..", "setting.json");
 
@@ -27,11 +27,11 @@ Console.WriteLine($"  Container:  {settings.CosmosDb.ContainerName}");
 Console.WriteLine($"  Index type: {settings.CosmosDb.VectorIndexType}");
 Console.WriteLine($"  Dimensions: {settings.CosmosDb.Dimensions}");
 
-// ── Download / cache test data ─────────────────────────────────────────
+// ΓöÇΓöÇ Download / cache test data ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 var loader = new DatasetLoader(settings.Dataset);
 var (queryVectors, groundTruth) = await loader.LoadTestDataAsync();
 
-// ── Connect and run query benchmark ────────────────────────────────────
+// ΓöÇΓöÇ Connect and run query benchmark ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
 var runner = new BenchmarkRunner(settings.CosmosDb, settings.Benchmark);
 runner.Connect();
 await runner.RunQueryBenchmarkAsync(queryVectors, groundTruth);

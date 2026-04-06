@@ -304,12 +304,20 @@ public class BenchmarkRunner : IDisposable
     private string BuildQueryText(float[] queryVector, int k)
     {
         // Estimate capacity: ~12 chars per float * 768 dims + query overhead
-        var sb = new StringBuilder(queryVector.Length * 12 + 100);
+        var sb = new StringBuilder(queryVector.Length * 12 + 200);
         sb.Append("SELECT TOP ");
         sb.Append(k);
         sb.Append(" c.");
         sb.Append(_idField);
-        sb.Append(" FROM c ORDER BY VectorDistance(c.");
+        sb.Append(" FROM c");
+        // Filter by partition key so the query targets only the partition with data
+        if (_partitionKeyValue != null)
+        {
+            sb.Append(" WHERE c.partitionKey = \"");
+            sb.Append(_partitionKeyValue);
+            sb.Append('"');
+        }
+        sb.Append(" ORDER BY VectorDistance(c.");
         sb.Append(_embeddingField);
         sb.Append(", [");
         for (int i = 0; i < queryVector.Length; i++)

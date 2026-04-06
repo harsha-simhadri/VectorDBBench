@@ -9,7 +9,7 @@
     // ── Database / Container ────────────────────────────────────────
     "DatabaseName": "vectorbench",
     //"ContainerName": "cohere1m",
-    "ContainerName": "cohere1m-1p-6K-10K",
+    "ContainerName": "cohere1m-auto-6k",
     "PartitionKeyPath": "/partitionKey",
 
 
@@ -46,7 +46,7 @@
 
   "Benchmark": {
     // Concurrency levels to sweep for max-QPS search
-    "ConcurrencyLevels": [32 ],
+    "ConcurrencyLevels": [64, 128, 256],
     // Duration (seconds) per concurrency level
     "DurationPerLevelSeconds": 30,
     // Top-K neighbors to retrieve per query
@@ -59,3 +59,15 @@
     "SearchListMultipliers": [5]
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
