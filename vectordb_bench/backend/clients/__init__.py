@@ -60,6 +60,7 @@ class DB(Enum):
     Endee = "Endee"
     Lindorm = "Lindorm"
     PolarDB = "PolarDB"
+    CosmosDBNoSQL = "CosmosDBNoSQL"
 
     @property
     def init_cls(self) -> type[VectorDB]:  # noqa: PLR0911, PLR0912, C901, PLR0915
@@ -251,6 +252,11 @@ class DB(Enum):
             from .polardb.polardb import PolarDB
 
             return PolarDB
+
+        if self == DB.CosmosDBNoSQL:
+            from .cosmosdb_nosql.cosmosdb_nosql import CosmosDBNoSQL
+
+            return CosmosDBNoSQL
 
         msg = f"Unknown DB: {self.name}"
         raise ValueError(msg)
@@ -446,6 +452,11 @@ class DB(Enum):
 
             return PolarDBConfig
 
+        if self == DB.CosmosDBNoSQL:
+            from .cosmosdb_nosql.config import CosmosDBNoSQLConfig
+
+            return CosmosDBNoSQLConfig
+
         msg = f"Unknown DB: {self.name}"
         raise ValueError(msg)
 
@@ -616,6 +627,11 @@ class DB(Enum):
             from .lindorm.config import _lindorm_vector_case_config
 
             return _lindorm_vector_case_config.get(index_type)
+
+        if self == DB.CosmosDBNoSQL:
+            from .cosmosdb_nosql.config import CosmosDBNoSQLIndexConfig
+
+            return CosmosDBNoSQLIndexConfig
 
         # DB.Pinecone, DB.Redis
         return EmptyDBCaseConfig
